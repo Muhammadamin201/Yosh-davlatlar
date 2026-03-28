@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9eef5 100%);
+    color: #1a2a3a;
+    min-height: 100vh;
+}
+
+/* Header */
+.hero {
+    background: linear-gradient(135deg, #0b2b26 0%, #1c4e3a 100%);
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_Uzbekistan.svg/1200px-Flag_of_Uzbekistan.svg.png') center/cover;
+    opacity: 0.05;
+}
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+.hero h1 i {
+    margin-right: 12px;
+}
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+.hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 0.3rem 1rem;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    margin-top: 1rem;
+}
+
+/* Search */
+.search-section {
+    max-width: 1200px;
+    margin: 1.5rem auto 0;
+    padding: 0 1.5rem;
+}
+.search-box {
+    background: white;
+    border-radius: 60px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 1px solid #e0e7ed;
+}
+.search-box i {
+    color: #6c8b6e;
+    font-size: 1.2rem;
+}
+.search-box input {
+    flex: 1;
+    border: none;
+    padding: 0.8rem 0;
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+}
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+/* Container */
+.container {
+    max-width: 1300px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.8rem;
+}
+
+/* Card */
+.country-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+.country-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+}
+.flag-area {
+    background: linear-gradient(135deg, #f8f6f2, #f0ebe3);
+    padding: 1.8rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    border-bottom: 1px solid #eee5d8;
+}
+.flag-img {
+    width: 130px;
+    height: auto;
+    max-height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+    background: white;
+    padding: 6px;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+.country-card:hover .flag-img {
+    transform: scale(1.02);
+}
+.card-info {
+    padding: 1.3rem 1.2rem 1.5rem;
+    text-align: center;
+}
+.card-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #1e3a2f;
+}
+.capital {
+    color: #5a6e5a;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.history-btn {
+    background: linear-gradient(135deg, #2c5a4a, #1e3e32);
+    border: none;
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.history-btn:hover {
+    background: linear-gradient(135deg, #3e7a62, #2a5a46);
+    transform: scale(0.98);
+}
+
+/* Modal Kengaytirilgan */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.modal-content {
+    background: white;
+    max-width: 550px;
+    width: 90%;
+    border-radius: 40px;
+    padding: 1.8rem;
+    position: relative;
+    animation: slideUp 0.3s ease;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+.modal-large {
+    max-width: 600px;
+}
+@keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e9e2d4;
+    padding-bottom: 0.8rem;
+}
+.modal-header h3 {
+    font-size: 1.6rem;
+    color: #1e3a2f;
+}
+.modal-capital {
+    font-size: 0.85rem;
+    color: #6c8b6e;
+    margin-top: 4px;
+}
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #8b6946;
+    transition: 0.2s;
+    line-height: 1;
+}
+.close-modal:hover {
+    color: #c53a1f;
+}
+.modal-body {
+    margin-top: 0.5rem;
+}
+.year-input-area {
+    margin: 1rem 0;
+}
+.year-input-area label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+    color: #2c5a4a;
+    font-size: 0.95rem;
+}
+.year-input-wrapper {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.year-input {
+    flex: 2;
+    padding: 0.9rem 1rem;
+    border: 2px solid #e2d5c0;
+    border-radius: 60px;
+    font-size: 1rem;
+    text-align: center;
+    font-weight: 600;
+    outline: none;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.year-input:focus {
+    border-color: #2c5a4a;
+}
+.search-history-btn {
+    background: #2c5a4a;
+    color: white;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 60px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+.search-history-btn:hover {
+    background: #1e4a3a;
+}
+
+.history-result {
+    background: linear-gradient(135deg, #f8f3ea, #f5efe5);
+    border-radius: 28px;
+    margin-top: 1.2rem;
+    overflow: hidden;
+    border-left: 5px solid #2c5a4a;
+}
+.result-header {
+    background: #e8ddce;
+    padding: 0.8rem 1rem;
+    font-weight: 700;
+    color: #2c5a4a;
+    border-bottom: 1px solid #d4c4ac;
+}
+.result-content {
+    padding: 1.2rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    color: #2c2418;
+}
+.available-years {
+    margin-top: 1.2rem;
+    padding: 0.8rem;
+    background: #f0ede8;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.years-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+.year-badge {
+    background: #2c5a4a;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.year-badge:hover {
+    background: #1e3e32;
+    transform: scale(1.02);
+}
+.footer-note {
+    font-size: 0.7rem;
+    color: #aaa;
+    margin-top: 1rem;
+    text-align: center;
+    border-top: 1px solid #eee5d8;
+    padding-top: 1rem;
+}
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #e4e2dd;
+    margin-top: 2rem;
+    color: #4a5b4a;
+    font-size: 0.8rem;
+}
+@media (max-width: 700px) {
+    .hero h1 { font-size: 1.8rem; }
+    .cards-grid { gap: 1rem; }
+    .flag-img { width: 100px; }
+    .year-input-wrapper { flex-direction: column; }
+    .search-history-btn { width: 100%; }
+    .modal-content { padding: 1.2rem; }
+}
